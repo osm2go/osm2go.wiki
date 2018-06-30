@@ -11,6 +11,11 @@ OpenSSL can be coinstalled and is [provided as a package](https://github.com/osm
 Curl is built as a static library, as a shared library would have the same name as the system curl. Since curl should be linked against the new OpenSSL that would break older applications.
 
 ```shell
+cd curl-7.60.0
+LDFLAGS=-L/opt/openssl-1.0.2o/lib ./configure --disable-shared --disable-ftp --disable-ldap --disable-ldaps --disable-rtsp --disable-dict --disable-telnet --disable-tftp --disable-pop3 --disable-imap --disable-smb --disable-smtp --disable-gopher --disable-manual --disable-sspi --with-ssl=/opt/openssl-1.0.2o --without-libssh2 --prefix=/opt/curl-7.60.0 --with-ca-path=/etc/certs/ca-common/
+make -j 10
+make install
+ln -s curl-7.60.0 /opt/curl
 ```
 
 ### CMake
@@ -43,14 +48,25 @@ set(CMAKE_SYSTEM_PROCESSOR arm)
 # specify the cross compiler
 set(CMAKE_C_COMPILER /usr/bin/gcc)
 set(CMAKE_CXX_COMPILER /usr/bin/g++)
+
+# automatically find the new curl
+list(APPEND CMAKE_PREFIX_PATH "/opt/curl")
 ```
 
 Save that at some handy place, e.g. /opt/scratchbox.cmake.
 
-## Configuring OSM2go
+## Building OSM2go
+
+Configuring OSM2go needs to be done only once:
 
 ```shell
 mkdir build
 cd build
 /opt/cmake/bin/cmake -D CMAKE_TOOLCHAIN_FILE=/opt/scratchbox.cmake -D CMAKE_PREFIX_PATH=/opt/curl-7.60.0 -D CMAKE_BUILD_TYPE=RelWithDebInfo ~/osm2go/
+```
+
+Building is slightly complicated, as the ImageMagick in Scratchbox is a bit broken and crashes when trying to convert the images. Just build only the code:
+
+```shell
+make -j 10 osm2go_lib osm2go/fast
 ```

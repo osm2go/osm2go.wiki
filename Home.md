@@ -29,12 +29,13 @@ CMAKE_VERSION=cmake-3.12.0-rc2-Linux-x86_64
 # download and install CMake
 mkdir -p ${SBOXDIR}/opt
 cd ${SBOXDIR}/opt
-wget -q -O - https://cmake.org/files/$(echo v${CMAKE_VERSION#cmake-}| sed -r 's/\.[0-9]+-.*//')/cmake-3.12.0-rc2-Linux-x86_64.tar.gz | tar xz
-ln -sf cmake-3.12.0-rc2-Linux-x86_64 cmake
+wget -q -O - https://cmake.org/files/$(echo v${CMAKE_VERSION#cmake-}| sed -r 's/\.[0-9]+-.*//')/${CMAKE_VERSION}.tar.gz | tar xz
+rm -f cmake
+ln -s ${CMAKE_VERSION} cmake
 
 # now find out which additional libraries are needed from the host system
-mkdir ${SBOXDIR}/lib64
-cp $(ldd cmake/bin/cmake | sed -nr '/\/lib/s#.*[[:space:]]([^ ]*/lib[^ ]+).*#\1#p') ${SBOXDIR}/lib64
+mkdir ${SBOXDIR}/../../lib64
+cp $(ldd cmake/bin/cmake | sed -nr '/\/lib/s#.*[[:space:]]([^ ]*/lib[^ ]+).*#\1#p') ${SBOXDIR}/../../lib64
 ```
 
 This picks the prebuilt CMake binary from the website, which has the advantage that it is built against a static libstdc++, removing one possible dependencies. The other libraries are copied from the host system to /lib64 inside the Scratchbox environment, which is not otherwise used because all contained binaries are 32 bit.

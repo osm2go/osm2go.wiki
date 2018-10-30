@@ -10,12 +10,16 @@ OpenSSL can be coinstalled and is [provided as a package](https://github.com/osm
 
 Curl is built as a static library, as a shared library would have the same name as the system curl. Since curl should be linked against the new OpenSSL that would break older applications.
 
+There are 2 ways of doing this: the easy way is to download a [curl source tarball](https://curl.haxx.se/download.html), unpack it and move it to the OSM2go source directory. Rename the folder to just ``curl`` there. Then it will be automatically be built as a static library and used to create the binaries.
+
+One can also do a manual configuration, which should work like this:
+
 ```shell
-cd curl-7.60.0
-LDFLAGS=-L/opt/openssl-1.0.2o/lib ./configure --disable-shared --disable-ftp --disable-ldap --disable-ldaps --disable-rtsp --disable-dict --disable-telnet --disable-tftp --disable-pop3 --disable-imap --disable-smb --disable-smtp --disable-gopher --disable-manual --disable-sspi --with-ssl=/opt/openssl-1.0.2o --without-libssh2 --prefix=/opt/curl-7.60.0 --with-ca-path=/etc/certs/ca-common/
+cd curl-7.61.1
+LDFLAGS=-L/opt/openssl-1.0.2p/lib ./configure --disable-shared --disable-ftp --disable-ldap --disable-ldaps --disable-rtsp --disable-dict --disable-telnet --disable-tftp --disable-pop3 --disable-imap --disable-smb --disable-smtp --disable-gopher --disable-manual --disable-sspi --with-ssl=/opt/openssl-1.0.2p --without-libssh2 --prefix=/opt/curl-7.61.1 --with-ca-path=/etc/certs/common-ca/
 make -j 10
 make install
-ln -s curl-7.60.0 /opt/curl
+ln -s curl-7.61.1 /opt/curl
 ```
 
 ### CMake
@@ -49,7 +53,11 @@ set(CMAKE_SYSTEM_PROCESSOR arm)
 # specify the cross compiler
 set(CMAKE_C_COMPILER /usr/bin/gcc)
 set(CMAKE_CXX_COMPILER /usr/bin/g++)
+```
 
+In case you want it to find a manually build curl automatically you cound append the following lines
+
+```cmake
 # automatically find the new curl
 list(APPEND CMAKE_PREFIX_PATH "/opt/curl")
 ```
@@ -63,7 +71,7 @@ Configuring OSM2go needs to be done only once:
 ```shell
 mkdir build
 cd build
-/opt/cmake/bin/cmake -D CMAKE_TOOLCHAIN_FILE=/opt/scratchbox.cmake -D CMAKE_PREFIX_PATH=/opt/curl-7.60.0 -D CMAKE_BUILD_TYPE=RelWithDebInfo ~/osm2go/
+/opt/cmake/bin/cmake -D CMAKE_TOOLCHAIN_FILE=/opt/scratchbox.cmake -D CMAKE_BUILD_TYPE=RelWithDebInfo ~/osm2go/
 ```
 
 Building is slightly complicated, as the ImageMagick in Scratchbox is a bit broken and crashes when trying to convert the images. Just build only the code:

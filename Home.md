@@ -42,7 +42,7 @@ mkdir ${SBOXDIR}/../../lib64
 cp $(ldd cmake/bin/cmake | sed -nr '/\/lib/s#.*[[:space:]]([^ ]*/lib[^ ]+).*#\1#p') ${SBOXDIR}/../../lib64
 ```
 
-This picks the prebuilt CMake binary from the website, which has the advantage that it is built against a static libstdc++, removing one possible dependencies. The other libraries are copied from the host system to /lib64 inside the Scratchbox environment, which is not otherwise used because all contained binaries are 32 bit.
+This picks the prebuilt CMake binary from the website, which has the advantage that it is built against a static libstdc++, removing one possible dependency. The other libraries are copied from the host system to /lib64 inside the Scratchbox environment, which is not otherwise used because all contained binaries are 32 bit.
 
 Now you are cross-compiling, i.e. the host CMake binary and the target results have different CPU architecture. To make that work you need a CMake toolchain file. Luckily this one can be rather simple for Scratchbox environments:
 

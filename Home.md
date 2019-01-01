@@ -1,3 +1,17 @@
+## Setup for local development
+
+### Dependencies on Fedora
+
+```shell
+sudo yum install goocanvas-devel libgnome-devel libsoup-devel libsoup24-devel libcurl-devel cmake git
+```
+
+### Dependencies on openSUSE
+
+```shell
+sudo zypper install libsoup-devel libgoocanvas3-devel gpsd-devel libcurl-devel libgnome-devel cmake git
+```
+
 ## Setup for N900 development
 
 You first need to install [Scratchbox](http://www.scratchbox.org/) with the N900 toolchain and things. Make sure that you have the liblocation software, which is hard to find these days as it is Nokia propietary and not on the original website anymore. OSM2go also needs a more recent [curl](https://curl.haxx.se) and [OpenSSL](https://www.openssl.org) than the default N900 environment provides.

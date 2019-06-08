@@ -29,11 +29,11 @@ There are 2 ways of doing this: the easy way is to download a [curl source tarba
 One can also do a manual configuration, which should work like this:
 
 ```shell
-cd curl-7.61.1
-LDFLAGS=-L/opt/openssl-1.0.2p/lib ./configure --disable-shared --disable-ftp --disable-ldap --disable-ldaps --disable-rtsp --disable-dict --disable-telnet --disable-tftp --disable-pop3 --disable-imap --disable-smb --disable-smtp --disable-gopher --disable-manual --disable-sspi --with-ssl=/opt/openssl-1.0.2p --without-libssh2 --prefix=/opt/curl-7.61.1 --with-ca-path=/etc/certs/common-ca/
+cd curl-7.65.1
+LDFLAGS=-L/opt/openssl-1.0.2s/lib ./configure --disable-shared --disable-ftp --disable-ldap --disable-ldaps --disable-rtsp --disable-dict --disable-telnet --disable-tftp --disable-pop3 --disable-imap --disable-smb --disable-smtp --disable-gopher --disable-manual --disable-sspi --with-ssl=/opt/openssl-1.0.2s --without-libssh2 --prefix=/opt/curl-7.65.1 --with-ca-path=/etc/certs/common-ca/
 make -j 10
 make install
-ln -s curl-7.61.1 /opt/curl
+ln -s curl-7.65.1 /opt/curl
 ```
 
 ### CMake
@@ -42,7 +42,7 @@ Then you will need [CMake](https://cmake.org). Until CMake 3.8 it was possible t
 
 ```shell
 SBOXDIR=/home/scratchbox/users/$(whoami)/targets/FREMANTLE_ARMEL
-CMAKE_VERSION=cmake-3.12.0-rc2-Linux-x86_64
+CMAKE_VERSION=cmake-3.13.0-Linux-x86_64
 
 # download and install CMake
 mkdir -p ${SBOXDIR}/opt

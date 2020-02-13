@@ -61,8 +61,8 @@ This picks the prebuilt CMake binary from the website, which has the advantage t
 Now you are cross-compiling, i.e. the host CMake binary and the target results have different CPU architecture. To make that work you need a CMake toolchain file. Luckily this one can be rather simple for Scratchbox environments:
 
 ```cmake
-set(CMAKE_SYSTEM_NAME Linux)                                                                                                                                                                                                          
-set(CMAKE_SYSTEM_PROCESSOR arm)                                                                                                                                                                                              
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_SYSTEM_PROCESSOR arm)
 
 # specify the cross compiler
 set(CMAKE_C_COMPILER /usr/bin/gcc)
